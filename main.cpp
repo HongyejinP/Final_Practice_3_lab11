@@ -18,10 +18,10 @@ namespace hongyejin2649058
             student s;
             std::streambuf* origbuf{std::cout.rdbuf()}; // origbuf에 cout의 rdbuf를 저장해서 원본 유지하기
             std::cout.rdbuf(nullptr); //file의 내용을 읽을 때 "Enter.."가 나오지 않도록 cout의 buf는 nullptr로 비우기
-            fin >> s; // s 읽기
+            fin >> s; // s 읽고 저장
             std::cout.rdbuf(origbuf); //읽고 난 후 원상복구
 
-            v.push_back(s); //읽은 내용을 v에 저장
+            v.push_back(s); //읽은 내용을 v에 저장 (여러 s를 저)
         }
         for (const auto& vi : v)
             fout << vi; //v에 저장한 내용 출력
