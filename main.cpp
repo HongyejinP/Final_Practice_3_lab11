@@ -9,21 +9,60 @@
 
 namespace hongyejin2649058
 {
-    readWrite
+    void readWriteStudentData(std::ifstream& fin, std::ofstream& fout)
+    {
+        std::vector<student> v;
+
+        while(!fin.eof())
+        {
+            student s;
+            std::streambuf* origbuf{std::cout.rdbuf()}; // origbuf에 cout의 rdbuf를 저장해서 원본 유지하기
+            std::cout.rdbuf(nullptr); //file의 내용을 읽을 때 "Enter.."가 나오지 않도록 cout의 buf는 nullptr로 비우기
+            fin >> s; // s 읽기
+            std::cout.rdbuf(origbuf); //읽고 난 후 원상복구
+
+            v.push_back(s); //읽은 내용을 v에 저장
+        }
+        for (const auto& vi : v)
+            fout << vi; //v에 저장한 내용 출력
+    }
 }
 
-// -readWrite클래스1DataFile 함수
+//fin : 입력 파일에서 학생 정보를 읽어온다.
+//v : 읽어온 학생 정보를 vector에 저장한다. (push_back)
+//fout : vector에 저장된 학생 정보를 출력 파일에 기록한다.
 
-// 리턴은 없고, 매개변수는 std::ifstream&형과 std::ofstream&형 2개입니다. 
+int main()
+{
+    using namespace hongyejin2649058;
 
-// 클래스1형 std::vector를 선언합니다. 
+    std::ifstream fin{"studentData.txt"}; //studentData.txt 파일을 읽는 fin
+    if(fin.fail())
+    {
+        std::cout << "Input file opening failed.\n";
+        std::exit(1);
+    }
+    
+    std::ofstream fout;
+    std::string filename; 
+    std::cout << "Enter the filename: "; 
+    std::cin >> filename;
+    filename = filename + ".txt";
+    fout.open(filename); //입력한 filename의 file 생성 후 해당 파일을 열기
 
-// 입력파일스트림객체에서 데이터를 파일 끝까지 읽어서 클래스1형 std::vector에 값을 넣습니다. (push_back 이용) 이때, std::cout.rdbuf()함수를 이용해 표준스트림으로 값을 읽을때 "Enter ... "등을 출력되지 않게 합니다.  
+    if(fout.fail())
+    {
+        std::cout << "Output file opening failed.\n";
+        std::exit(1);
+    }
 
-// 출력파일스트림객체에 클래스형 std::vector를 출력합니다. 
+    readWriteStudentData(fin, fout); //v에 저장한 내용 입력한 filename의 file에 출력
 
+    fin.close();
+    fout.close(); //닫아주기
 
-
+    return 0;
+}
 // -main
 
 // 입력파일스트림객체를 선언하고 3의 텍스트파일을 열고 파일이 잘 열렸는지 확인합니다. 
